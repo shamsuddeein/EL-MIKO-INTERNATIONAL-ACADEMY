@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Import Students | Islamiyya ERP{% endblock %}
+{% block page_title %}Import Students{% endblock %}
+{% block breadcrumbs %}<li class="breadcrumb-item"><a href="{% url 'academics:students_list' %}">Students</a></li><li class="breadcrumb-item active">Import</li>{% endblock %}
+
+{% block content %}
+<div class="card mb-3">
+    <div class="card-body">
+        <div class="d-flex flex-wrap justify-content-between gap-2 mb-3">
+            <div>
+                <h6 class="mb-1">Upload CSV/XLSX</h6>
+                <p class="text-muted mb-0">Required columns: admission_no, first_name, last_name, class_name.</p>
+            </div>
+            <div class="d-flex gap-2">
+                <a href="{% url 'academics:students_import_template' %}" class="btn btn-sm btn-outline-primary">Download CSV Template</a>
+                <a href="{% url 'academics:students_import_template_xlsx' %}" class="btn btn-sm btn-outline-secondary">Download XLSX Template</a>
+            </div>
+        </div>
+        <form method="post" enctype="multipart/form-data" class="row g-2">
+            {% csrf_token %}
+            <div class="col-md-8">{{ form.file }}</div>
+            <div class="col-md-4"><button class="btn btn-primary w-100">Import</button></div>
+        </form>
+    </div>
+</div>
+
+{% if report %}
+<div class="card mb-3">
+    <div class="card-body">
+        <h6 class="mb-3">Import completed</h6>
+        <div class="row g-3">
+            <div class="col-md-4"><div class="p-3 border rounded">Created: <strong>{{ report.created }}</strong></div></div>
+            <div class="col-md-4"><div class="p-3 border rounded">Updated: <strong>{{ report.updated }}</strong></div></div>
+            <div class="col-md-4"><div class="p-3 border rounded">Errors: <strong>{{ report.errors|length }}</strong></div></div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header bg-white fw-semibold">Row Errors</div>
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead><tr><th>Row No</th><th>Error</th></tr></thead>
+            <tbody>
+            {% for err in report.errors %}
+                <tr><td>{{ err.row }}</td><td>{{ err.error }}</td></tr>
+            {% empty %}
+                <tr><td colspan="2" class="text-center text-muted py-4">No row errors.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

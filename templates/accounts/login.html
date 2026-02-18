@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Login | Islamiyya ERP{% endblock %}
+
+{% block auth_content %}
+<div class="card auth-card">
+    <div class="card-body p-4">
+        <h1 class="h4 mb-2">Islamiyya School Portal</h1>
+        <p class="text-muted">Sign in to continue.</p>
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                {{ form.username }}
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                {{ form.password }}
+            </div>
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+            {% endif %}
+            <button type="submit" class="btn btn-primary w-100">Login</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

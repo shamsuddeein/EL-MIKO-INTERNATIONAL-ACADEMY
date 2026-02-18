@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+
+{% block title %}Result - {{ student.admission_no }} | Islamiyya ERP{% endblock %}
+{% block page_title %}Student Result{% endblock %}
+{% block breadcrumbs %}<li class="breadcrumb-item"><a href="{% url 'results:results_home' %}">Results</a></li><li class="breadcrumb-item active">{{ student.admission_no }}</li>{% endblock %}
+
+{% block extra_css %}
+<style>
+@font-face {
+    font-family: "NotoNaskhPDF";
+    src: url("/static/fonts/NotoNaskhArabic-Regular.ttf") format("truetype");
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: "NotoNaskhPDF";
+    src: url("/static/fonts/NotoNaskhArabic-Bold.ttf") format("truetype");
+    font-weight: 700;
+}
+
+.result-sheet {
+    font-size: 12px;
+    color: #111;
+}
+.result-logo-wrap {
+    margin-bottom: 4px;
+}
+.result-logo {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+}
+.result-logo-placeholder {
+    width: 56px;
+    height: 56px;
+    border: 1px solid #111;
+    margin: 0 auto;
+    display: grid;
+    place-items: center;
+    font-size: 8px;
+    font-weight: 700;
+}
+.result-header h1 {
+    margin: 0;
+    font-size: 27px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+.result-header h2 {
+    margin: 3px 0 0;
+    font-size: 17px;
+}
+.result-header p {
+    margin: 0 0 1px;
+    font-size: 11px;
+}
+.result-box {
+    border: 1.5px solid #111;
+}
+.sheet-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.sheet-table th,
+.sheet-table td {
+    border: 1px solid #111;
+    padding: 3px 5px;
+    vertical-align: top;
+}
+.sheet-table th {
+    background: #f8f8f8;
+    font-weight: 700;
+}
+.field-label-ar {
+    display: block;
+    font-family: "NotoNaskhPDF", "Noto Naskh Arabic", "Amiri", "DejaVu Sans", serif;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.1;
+}
+.grade-desc {
+    border: 1px solid #111;
+    padding: 5px 6px;
+}
+.grade-desc h5 {
+    font-size: 10px;
+    margin-bottom: 4px;
+}
+.grade-desc p {
+    margin: 0;
+    font-size: 9px;
+    line-height: 1.2;
+}
+.traits-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 220px;
+    gap: 8px;
+}
+@media (max-width: 960px) {
+    .traits-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="card mb-3">
+    <div class="card-body">
+        <div class="d-flex flex-wrap gap-2 align-items-end justify-content-between">
+            <form method="get" class="row g-2 align-items-end">
+                <div class="col-md-5">
+                    <label class="form-label">Session</label>
+                    {{ query_form.session }}
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Term</label>
+                    {{ query_form.term }}
+                </div>
+                <div class="col-md-3">
+                    <button class="btn btn-outline-primary w-100">Load</button>
+                </div>
+            </form>
+            <a href="{% url 'results:student_result_pdf' student.admission_no %}?session={{ session.id }}&term={{ term.id }}" class="btn btn-danger">Download PDF</a>
+        </div>
+    </div>
+</div>
+
+<div class="card a4-preview">
+    <div class="card-body">
+        {% include 'results/partials/result_sheet_body.html' %}
+    </div>
+</div>
+{% endblock %}

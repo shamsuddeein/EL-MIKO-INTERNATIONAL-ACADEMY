@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block title %}Results | Islamiyya ERP{% endblock %}
+{% block page_title %}Results{% endblock %}
+{% block breadcrumbs %}<li class="breadcrumb-item active">Results</li>{% endblock %}
+
+{% block content %}
+<div class="card mb-3">
+    <div class="card-body">
+        <form method="get" class="row g-2 align-items-end">
+            <div class="col-md-3">
+                <label class="form-label">Search student</label>
+                <input class="form-control" type="text" name="q" value="{{ q }}" placeholder="Admission no or name">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Class</label>
+                <select name="class_room" class="form-select">
+                    <option value="">All</option>
+                    {% for c in classes %}
+                        <option value="{{ c.id }}" {% if class_id == c.id|stringformat:'s' %}selected{% endif %}>{{ c }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Session</label>
+                <select id="sessionPicker" name="session" class="form-select">
+                    {% for s in sessions %}
+                        <option value="{{ s.id }}" {% if s.id == selected_session_id %}selected{% endif %}>{{ s.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Term</label>
+                <select id="termPicker" name="term" class="form-select">
+                    {% for t in terms %}
+                        <option value="{{ t.id }}" {% if t.id == selected_term_id %}selected{% endif %}>{{ t.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2"><button class="btn btn-outline-primary">Filter</button></div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead>
+                <tr><th>Admission No</th><th>Name</th><th>Class</th><th></th></tr>
+            </thead>
+            <tbody>
+                {% for student in page_obj %}
+                <tr>
+                    <td>{{ student.admission_no }}</td>
+                    <td>{{ student.full_name }}</td>
+                    <td>{{ student.class_room }}</td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-primary result-link" data-adm="{{ student.admission_no }}" href="{% url 'results:student_result' student.admission_no %}?session={{ selected_session_id }}&term={{ selected_term_id }}">View Result</a>
+                    </td>
+                </tr>
+                {% empty %}
+                    <tr><td colspan="4" class="text-center text-muted py-4">No students found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% include 'includes/pagination.html' with page_obj=page_obj q=q %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function() {
+    const sessionPicker = document.getElementById('sessionPicker');
+    const termPicker = document.getElementById('termPicker');
+    const links = document.querySelectorAll('.result-link');
+
+    function updateLinks() {
+        links.forEach((link) => {
+            const base = link.href.split('?')[0];
+            link.href = `${base}?session=${sessionPicker.value}&term=${termPicker.value}`;
+        });
+    }
+    sessionPicker.addEventListener('change', updateLinks);
+    termPicker.addEventListener('change', updateLinks);
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,218 @@
+<div class="result-sheet">
+    <header class="result-header text-center">
+        <div class="result-logo-wrap">
+            {% if school_profile.logo %}
+                <img src="{{ school_profile.logo.url }}" alt="School logo" class="result-logo">
+            {% elif school_profile.logo_url %}
+                <img src="{{ school_profile.logo_url }}" alt="School logo" class="result-logo">
+            {% else %}
+                <div class="result-logo-placeholder">SCHOOL CREST</div>
+            {% endif %}
+        </div>
+        <h1>{{ school_profile.name|default:'Your School Name' }}</h1>
+        <p>{{ school_profile.address|default:'School Address' }}{% if school_profile.phone %} | {{ school_profile.phone }}{% endif %}</p>
+        {% if school_profile.motto %}<p><strong>MOTTO:</strong> {{ school_profile.motto }}</p>{% endif %}
+        <h2>{{ school_profile.section_name|default:'ISLAMIYYA SECTION' }}</h2>
+    </header>
+
+    <section class="result-box mb-2">
+        <table class="sheet-table">
+            <tbody>
+                <tr>
+                    <th>Pupil's Name <span class="field-label-ar arabic-text">اسم التلميذ</span></th>
+                    <td>{{ student.full_name }}</td>
+                    <th>Exam No <span class="field-label-ar arabic-text">رقم الامتحان</span></th>
+                    <td>{{ meta.exam_no|default:'—' }}</td>
+                </tr>
+                <tr>
+                    <th>Class <span class="field-label-ar arabic-text">الفصل</span></th>
+                    <td>{{ class_room }}</td>
+                    <th>Session <span class="field-label-ar arabic-text">العام الدراسي</span></th>
+                    <td>{{ session }}</td>
+                </tr>
+                <tr>
+                    <th>No. in Class <span class="field-label-ar arabic-text">عدد الطلاب في الفصل</span></th>
+                    <td>{{ no_in_class }}</td>
+                    <th>Term <span class="field-label-ar arabic-text">الفصل الدراسي</span></th>
+                    <td>{{ term }}</td>
+                </tr>
+                <tr>
+                    <th>Next Term Begins <span class="field-label-ar arabic-text">بداية الفصل القادم</span></th>
+                    <td>{{ meta.next_term_begins|date:'Y-m-d'|default:'—' }}</td>
+                    <th>Class Highest Average <span class="field-label-ar arabic-text">المتوسط الأعلى في الفصل</span></th>
+                    <td>{{ class_highest_avg|default:'—' }}</td>
+                </tr>
+                <tr>
+                    <th>School Fees <span class="field-label-ar arabic-text">رسوم المدرسة</span></th>
+                    <td>{{ school_profile.school_fees|default:'—' }}</td>
+                    <th>Acct No <span class="field-label-ar arabic-text">رقم الحساب</span></th>
+                    <td>{{ school_profile.account_no|default:'—' }}</td>
+                </tr>
+                <tr>
+                    <th>Bank <span class="field-label-ar arabic-text">البنك</span></th>
+                    <td>{{ school_profile.bank_name|default:'—' }}</td>
+                    <th>Acct Name <span class="field-label-ar arabic-text">اسم الحساب</span></th>
+                    <td>{{ school_profile.account_name|default:'—' }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="result-box mb-2 p-2">
+        <div class="row g-2 align-items-start">
+            <div class="col-md-3">
+                <div class="grade-desc dense-legend">
+                    <h5>GRADE DESCRIPTION</h5>
+                    <p>A = Excellent <span class="field-label-ar arabic-text">ممتاز</span></p>
+                    <p>B = Very Good <span class="field-label-ar arabic-text">جيد جدا</span></p>
+                    <p>C = Good <span class="field-label-ar arabic-text">جيد</span></p>
+                    <p>D = Fair <span class="field-label-ar arabic-text">مقبول</span></p>
+                    <p>E = Pass <span class="field-label-ar arabic-text">ناجح</span></p>
+                    <p>F = Fail <span class="field-label-ar arabic-text">راسب</span></p>
+                </div>
+            </div>
+            <div class="col-md-9">
+                <table class="sheet-table">
+                    <thead>
+                        <tr>
+                            <th>S/N</th>
+                            <th>Subject</th>
+                            <th>CA1 (20)</th>
+                            <th>CA2 (20)</th>
+                            <th>Exam (60)</th>
+                            <th>Total</th>
+                            <th>Grade</th>
+                            <th>Remarks</th>
+                            <th>Position</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for score in scores %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>
+                                    <div>{{ score.subject.name }}</div>
+                                    <small class="arabic-text">{{ score.subject.subject_ar|default:'' }}</small>
+                                </td>
+                                <td>{{ score.ca1 }}</td>
+                                <td>{{ score.ca2 }}</td>
+                                <td>{{ score.exam }}</td>
+                                <td>{{ score.total }}</td>
+                                <td>{{ score.grade_letter|default:'—' }}</td>
+                                <td>{{ score.remark|default:'—' }}</td>
+                                <td>{{ score.position|default:'—' }}</td>
+                            </tr>
+                        {% empty %}
+                            <tr><td colspan="9" class="text-center">No scores recorded.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="result-box mb-2">
+        <table class="sheet-table summary-strip">
+            <tbody>
+                <tr>
+                    <th>Total Marks Obtained</th>
+                    <td>{{ total_obtained|default:'—' }}</td>
+                    <th>Average Score</th>
+                    <td>{{ average_score|default:'—' }}</td>
+                    <th>Position in Class</th>
+                    <td>{{ position_in_class|default:'—' }}</td>
+                    <th>No. of Distinction</th>
+                    <td>{{ no_of_distinction|default:'—' }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="result-box mb-2 p-2">
+        <div class="traits-grid">
+            <div>
+                <h5>Attitude Assessment</h5>
+                <table class="sheet-table">
+                    <thead>
+                        <tr><th>Item</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for item in attitude_items %}
+                            <tr>
+                                <td>{{ item.label_en }} {% if item.label_ar %}<span class="arabic-text">{{ item.label_ar }}</span>{% endif %}</td>
+                                <td>{% if item.current_rating == 5 %}✓{% endif %}</td>
+                                <td>{% if item.current_rating == 4 %}✓{% endif %}</td>
+                                <td>{% if item.current_rating == 3 %}✓{% endif %}</td>
+                                <td>{% if item.current_rating == 2 %}✓{% endif %}</td>
+                                <td>{% if item.current_rating == 1 %}✓{% endif %}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div>
+                <h5>Performance Assessment</h5>
+                <table class="sheet-table">
+                    <thead>
+                        <tr><th>Item</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for item in performance_items %}
+                            <tr>
+                                <td>{{ item.label_en }} {% if item.label_ar %}<span class="arabic-text">{{ item.label_ar }}</span>{% endif %}</td>
+                                <td>{% if item.current_rating == 5 %}✓{% endif %}</td>
+                                <td>{% if item.current_rating == 4 %}✓{% endif %}</td>
+                                <td>{% if item.current_rating == 3 %}✓{% endif %}</td>
+                                <td>{% if item.current_rating == 2 %}✓{% endif %}</td>
+                                <td>{% if item.current_rating == 1 %}✓{% endif %}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div>
+                <h5>Key to Rate</h5>
+                <table class="sheet-table">
+                    <tbody>
+                        <tr><td>5 - Excellent</td></tr>
+                        <tr><td>4 - Very Good</td></tr>
+                        <tr><td>3 - Good</td></tr>
+                        <tr><td>2 - Fair</td></tr>
+                        <tr><td>1 - Poor</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="result-box p-2">
+        <table class="sheet-table">
+            <tbody>
+                <tr>
+                    <th>Form Master's Comment</th>
+                    <td colspan="2">{{ comments.form_master_comment|default:'—' }}</td>
+                </tr>
+                <tr>
+                    <th>Form Master's Name</th>
+                    <td>{{ comments.form_master_name|default:'—' }}</td>
+                    <td>Sign/Date: ____________________</td>
+                </tr>
+                <tr>
+                    <th>Headmaster's Comment</th>
+                    <td colspan="2">{{ comments.headmaster_comment|default:'—' }}</td>
+                </tr>
+                <tr>
+                    <th>Headmaster's Name</th>
+                    <td>{{ comments.headmaster_name|default:'—' }}</td>
+                    <td>Sign/Date: ____________________</td>
+                </tr>
+                <tr>
+                    <th>End of Year Remarks</th>
+                    <td colspan="2">{{ comments.end_year_remarks|default:'—' }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+</div>

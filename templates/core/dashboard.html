@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | Islamiyya ERP{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block breadcrumbs %}<li class="breadcrumb-item active">Dashboard</li>{% endblock %}
+
+{% block content %}
+{% if user.is_school_admin %}
+<div class="d-flex justify-content-end mb-3">
+    <a href="{% url 'core:school_profile_edit' %}" class="btn btn-outline-primary">Update School Profile / Logo</a>
+</div>
+{% endif %}
+
+<div class="row g-3 mb-3">
+    <div class="col-md-3">
+        <div class="card metric-card">
+            <div class="card-body">
+                <div class="text-muted small">Total Students</div>
+                <div class="display-6 fw-semibold">{{ stats.total_students }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card metric-card">
+            <div class="card-body">
+                <div class="text-muted small">Classes</div>
+                <div class="display-6 fw-semibold">{{ stats.total_classes }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card metric-card">
+            <div class="card-body">
+                <div class="text-muted small">Subjects</div>
+                <div class="display-6 fw-semibold">{{ stats.total_subjects }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card metric-card">
+            <div class="card-body">
+                <div class="text-muted small">Current Session/Term</div>
+                <div class="fw-semibold">{{ stats.current_session|default:'—' }}</div>
+                <div class="fw-semibold">{{ stats.current_term|default:'—' }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header bg-white fw-semibold">Class Distribution</div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table mb-0">
+                <thead>
+                    <tr><th>Class</th><th>Arm</th><th>Total Students</th></tr>
+                </thead>
+                <tbody>
+                    {% for row in class_distribution %}
+                        <tr>
+                            <td>{{ row.class_room__name }}</td>
+                            <td>{{ row.class_room__arm|default:'—' }}</td>
+                            <td><span class="badge text-bg-primary">{{ row.total }}</span></td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="3" class="text-center text-muted py-4">No data yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

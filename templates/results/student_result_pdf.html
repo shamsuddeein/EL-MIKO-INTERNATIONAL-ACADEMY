@@ -1,0 +1,167 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Result Sheet</title>
+    <style>
+        @font-face {
+            font-family: "NotoNaskhPDF";
+            src: url("{% static 'fonts/NotoNaskhArabic-Regular.ttf' %}") format("truetype");
+            font-weight: 400;
+        }
+
+        @font-face {
+            font-family: "NotoNaskhPDF";
+            src: url("{% static 'fonts/NotoNaskhArabic-Bold.ttf' %}") format("truetype");
+            font-weight: 700;
+        }
+
+        @page {
+            size: A4;
+            margin: 10mm;
+        }
+
+        body {
+            font-family: "NotoNaskhPDF", "Noto Naskh Arabic", "Amiri", "DejaVu Sans", Arial, sans-serif;
+            font-size: 11px;
+            color: #111;
+        }
+
+        .arabic-text {
+            direction: rtl;
+            font-family: "NotoNaskhPDF", "Noto Naskh Arabic", "Amiri", "DejaVu Sans", serif;
+        }
+
+        .field-label-ar {
+            display: block;
+            font-family: "NotoNaskhPDF", "Noto Naskh Arabic", "Amiri", "DejaVu Sans", serif;
+            font-size: 8px;
+            font-weight: 500;
+            line-height: 1.1;
+        }
+
+        .result-sheet {
+            width: 100%;
+        }
+
+        .result-header {
+            text-align: center;
+        }
+
+        .result-logo-wrap {
+            margin-bottom: 3px;
+        }
+
+        .result-logo {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+        .result-logo-placeholder {
+            width: 50px;
+            height: 50px;
+            border: 1px solid #111;
+            margin: 0 auto;
+            display: grid;
+            place-items: center;
+            font-size: 7px;
+            font-weight: 700;
+        }
+
+        .result-header h1 {
+            margin: 0;
+            font-size: 24px;
+            text-transform: uppercase;
+            letter-spacing: 0.35px;
+        }
+
+        .result-header h2 {
+            margin: 3px 0 0;
+            font-size: 14px;
+        }
+
+        .result-header p {
+            margin: 0 0 1px;
+            font-size: 9px;
+        }
+
+        .result-box {
+            border: 1px solid #111;
+            margin-bottom: 6px;
+        }
+
+        .sheet-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .sheet-table th,
+        .sheet-table td {
+            border: 1px solid #111;
+            padding: 2px 4px;
+            vertical-align: top;
+        }
+
+        .sheet-table th {
+            background: #f7f7f7;
+            font-weight: 700;
+        }
+
+        .grade-desc {
+            border: 1px solid #111;
+            padding: 3px 4px;
+        }
+
+        .grade-desc h5 {
+            font-size: 9px;
+            margin: 0 0 2px;
+        }
+
+        .grade-desc p {
+            margin: 0;
+            font-size: 8px;
+            line-height: 1.15;
+        }
+
+        .row {
+            display: table;
+            width: 100%;
+        }
+
+        .col-md-3,
+        .col-md-9 {
+            display: table-cell;
+            vertical-align: top;
+        }
+
+        .col-md-3 {
+            width: 28%;
+        }
+
+        .col-md-9 {
+            width: 72%;
+        }
+
+        .traits-grid {
+            display: table;
+            width: 100%;
+        }
+
+        .traits-grid > div {
+            display: table-cell;
+            vertical-align: top;
+            padding-right: 6px;
+        }
+
+        .traits-grid > div:last-child {
+            width: 22%;
+            padding-right: 0;
+        }
+    </style>
+</head>
+<body>
+    {% include 'results/partials/result_sheet_body.html' %}
+</body>
+</html>

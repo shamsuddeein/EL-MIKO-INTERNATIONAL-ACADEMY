@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Setup | Islamiyya ERP{% endblock %}
+{% block page_title %}Setup{% endblock %}
+{% block breadcrumbs %}<li class="breadcrumb-item active">Setup</li>{% endblock %}
+
+{% block content %}
+<div class="row g-3">
+    <div class="col-md-4"><a href="{% url 'core:school_profile_edit' %}" class="text-reset"><div class="card h-100"><div class="card-body"><h5>School Profile</h5><p class="text-muted mb-0">Update school name, logo, and banking details</p></div></div></a></div>
+    <div class="col-md-4"><a href="{% url 'academics:sessions_list' %}" class="text-reset"><div class="card h-100"><div class="card-body"><h5>Sessions</h5><p class="text-muted mb-0">Manage academic sessions</p><span class="badge text-bg-secondary mt-2">{{ session_count }}</span></div></div></a></div>
+    <div class="col-md-4"><a href="{% url 'academics:terms_list' %}" class="text-reset"><div class="card h-100"><div class="card-body"><h5>Terms</h5><p class="text-muted mb-0">Configure school terms</p><span class="badge text-bg-secondary mt-2">{{ term_count }}</span></div></div></a></div>
+    <div class="col-md-4"><a href="{% url 'academics:classes_list' %}" class="text-reset"><div class="card h-100"><div class="card-body"><h5>Classes</h5><p class="text-muted mb-0">Set classes and arms</p><span class="badge text-bg-secondary mt-2">{{ class_count }}</span></div></div></a></div>
+    <div class="col-md-4"><a href="{% url 'academics:subjects_list' %}" class="text-reset"><div class="card h-100"><div class="card-body"><h5>Subjects</h5><p class="text-muted mb-0">Manage subjects and Arabic labels</p><span class="badge text-bg-secondary mt-2">{{ subject_count }}</span></div></div></a></div>
+    <div class="col-md-4"><a href="{% url 'academics:boundaries_list' %}" class="text-reset"><div class="card h-100"><div class="card-body"><h5>Grading Boundaries</h5><p class="text-muted mb-0">Set grade range rules</p></div></div></a></div>
+    <div class="col-md-4"><a href="{% url 'academics:remarks_list' %}" class="text-reset"><div class="card h-100"><div class="card-body"><h5>Grade Remarks</h5><p class="text-muted mb-0">Map grade letters to remarks</p></div></div></a></div>
+    <div class="col-md-4"><a href="{% url 'academics:assignments_list' %}" class="text-reset"><div class="card h-100"><div class="card-body"><h5>Teacher Assignments</h5><p class="text-muted mb-0">Control teacher score access</p><span class="badge text-bg-secondary mt-2">{{ assignment_count }}</span></div></div></a></div>
+</div>
+{% endblock %}

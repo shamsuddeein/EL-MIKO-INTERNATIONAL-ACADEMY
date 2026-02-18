@@ -1,0 +1,13 @@
+<nav class="sidebar-nav">
+    <a class="sidebar-link {% if request.path == '/' or request.path == '/dashboard/' %}active{% endif %}" href="{% url 'core:dashboard' %}">Dashboard</a>
+    {% if user.is_school_admin %}
+    <a class="sidebar-link {% if request.path|slice:':7' == '/setup/' %}active{% endif %}" href="{% url 'academics:setup_home' %}">Setup</a>
+    <a class="sidebar-link {% if request.path|slice:':10' == '/students/' %}active{% endif %}" href="{% url 'academics:students_list' %}">Students</a>
+    {% endif %}
+    <a class="sidebar-link {% if request.path|slice:':8' == '/scores/' %}active{% endif %}" href="{% url 'results:scores_entry' %}">Scores</a>
+    {% if user.is_school_admin %}
+    <a class="sidebar-link {% if request.path|slice:':9' == '/publish/' %}active{% endif %}" href="{% url 'results:publish' %}">Publish</a>
+    {% endif %}
+    <a class="sidebar-link {% if request.path|slice:':9' == '/results/' %}active{% endif %}" href="{% url 'results:results_home' %}">Results</a>
+    <a class="sidebar-link {% if request.path|slice:':12' == '/audit-logs/' %}active{% endif %}" href="{% url 'core:audit_logs' %}">Audit Logs</a>
+</nav>

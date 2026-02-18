@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Publish | Islamiyya ERP{% endblock %}
+{% block page_title %}Publish and Lock Results{% endblock %}
+{% block breadcrumbs %}<li class="breadcrumb-item active">Publish</li>{% endblock %}
+
+{% block content %}
+<div class="card mb-3">
+    <div class="card-body">
+        <h6>Publish Term Results</h6>
+        <form method="post" class="row g-2 align-items-end mt-1">
+            {% csrf_token %}
+            <div class="col-md-4"><label class="form-label">Class</label>{{ form.class_room }}</div>
+            <div class="col-md-3"><label class="form-label">Session</label>{{ form.session }}</div>
+            <div class="col-md-3"><label class="form-label">Term</label>{{ form.term }}</div>
+            <div class="col-md-2"><button class="btn btn-danger w-100">Publish & Lock</button></div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header bg-white fw-semibold">Published Records</div>
+    <div class="card-body border-bottom">
+        <form method="get" class="row g-2 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label">Search published records</label>
+                <input type="text" class="form-control" name="q" value="{{ q }}" placeholder="Class, session or term">
+            </div>
+            <div class="col-md-2">
+                <button class="btn btn-outline-primary">Filter</button>
+            </div>
+        </form>
+    </div>
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead><tr><th>Class</th><th>Session</th><th>Term</th><th>Published By</th><th>At</th><th></th></tr></thead>
+            <tbody>
+            {% for record in page_obj %}
+                <tr>
+                    <td>{{ record.class_room }}</td>
+                    <td>{{ record.session }}</td>
+                    <td>{{ record.term }}</td>
+                    <td>{{ record.published_by|default:'System' }}</td>
+                    <td>{{ record.published_at|date:'Y-m-d H:i' }}</td>
+                    <td class="text-end">
+                        <form method="post" action="{% url 'results:publish_reopen' %}" class="d-inline">
+                            {% csrf_token %}
+                            <input type="hidden" name="publish_id" value="{{ record.id }}">
+                            <button class="btn btn-sm btn-outline-warning" onclick="return confirm('Reopen and unlock this term?')">Reopen</button>
+                        </form>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="6" class="text-center text-muted py-4">No published term yet.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% include 'includes/pagination.html' with page_obj=page_obj %}
+{% endblock %}
